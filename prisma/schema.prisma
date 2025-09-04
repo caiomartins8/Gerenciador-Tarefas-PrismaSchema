@@ -1,0 +1,26 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Tarefa {
+  id          String       @id @default(uuid())
+  titulo      String
+  descricao   String?
+  isCompleta  Boolean      @default(false)
+  dataCriacao DateTime     @default(now())
+  agendamento Agendamento?
+}
+
+model Agendamento {
+  id         String   @id @default(uuid())
+  tarefaId   String   @unique
+  dataLimite DateTime
+  isAtrasado Boolean  @default(false)
+
+  tarefa     Tarefa   @relation(fields: [tarefaId], references: [id], onDelete: Cascade)
+}
